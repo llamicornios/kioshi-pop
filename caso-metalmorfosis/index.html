@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caso: Metalmorfosis — editorial de pines · Kioshi Shimabuku</title>
+<meta name="description" content="Caso de estudio: identidad, sistema de catálogo y dirección de arte de Metalmorfosis, editorial de pines de edición limitada desde Lima.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://pop.llamicornios.com/caso-metalmorfosis/">
+<meta property="og:title" content="Caso: Metalmorfosis — editorial de pines">
+<meta property="og:description" content="Cómo se construye una editorial de pines de edición limitada: marca, kanji como sistema y producción.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pop.llamicornios.com/caso-metalmorfosis/">
+<meta property="og:locale" content="es_PE">
+<meta name="theme-color" content="#FFF6E9">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/HijosDelSol-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Hijos del Sol";src:url("../fonts/HijosDelSol-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Code Pro";src:url("../fonts/SourceCodePro-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Code Pro";src:url("../fonts/SourceCodePro-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#FFF6E9;--ink:#121110;--ink-soft:#4A443D;
+  --red:#B32B22;--yellow:#F5B302;--teal:#0E8F8F;
+  --display:"Hijos del Sol",Impact,"Arial Black",sans-serif;
+  --body:"Source Code Pro",ui-monospace,"Courier New",monospace;
+  --pad:clamp(1.25rem,4vw,3.5rem);
+  --border:3px solid var(--ink);
+  --hard:10px 10px 0 var(--ink);
+  --hard-sm:5px 5px 0 var(--ink);
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--red) var(--paper);scrollbar-width:thin}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.75;-webkit-font-smoothing:antialiased;caret-color:var(--red)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--yellow);color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase}
+h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.8vw,2.9rem);line-height:1.1}
+h3{font-size:clamp(1.02rem,1.6vw,1.22rem);line-height:1.2}
+p{font-size:.97rem;line-height:1.8;max-width:66ch}
+.lede{font-size:1.05rem;color:var(--ink-soft);max-width:56ch}
+
+.draft{background:var(--yellow);border-bottom:var(--border);font-size:.74rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.draft .wrap{display:flex;gap:.6rem;align-items:center;padding-top:.55rem;padding-bottom:.55rem;min-height:40px}
+
+.site-head{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:var(--border)}
+.site-head .wrap{max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.brand{font-family:var(--display);font-size:1.05rem;text-transform:uppercase;letter-spacing:.02em;display:inline-flex;align-items:center;min-height:44px}
+.brand b{color:var(--red)}
+.back{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;border-bottom:2px solid transparent}
+@media(hover:hover) and (pointer:fine){.back:hover{border-color:var(--red)}}
+
+.hero{padding:clamp(2rem,5vw,3.5rem) 0 clamp(2rem,4vw,3rem)}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:.9rem}
+.hero h1{margin-bottom:1.1rem}
+.hero h1 .thin{color:var(--ink-soft)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem 1.5rem;margin-top:2rem;padding-top:1.1rem;border-top:2px solid var(--ink)}
+.facts div{font-size:.74rem;letter-spacing:.04em}
+.facts b{display:block;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--red);margin-bottom:.2rem}
+@media(max-width:780px){.facts{grid-template-columns:1fr 1fr}}
+
+.section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.6rem;padding-bottom:.8rem;border-bottom:2px solid rgba(18,17,16,.22)}
+.sec-head h2{margin-right:auto}
+.sec-head .hint{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+
+.band-yellow{background:var(--yellow);border-top:var(--border);border-bottom:var(--border)}
+.band-red{background:var(--red);color:#FFF6E9;border-top:var(--border);border-bottom:var(--border)}
+.band-red p{color:#FFF6E9}
+.band-red .sec-head{border-color:rgba(255,246,233,.4)}
+.band-red .sec-head .hint{color:#F6E3DA}
+
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem 1.4rem;padding:1.5rem 0;border-top:2px solid rgba(18,17,16,.2);counter-increment:step}
+.steps{counter-reset:step}
+.step:first-child{border-top:0;padding-top:0}
+.step::before{content:counter(step,decimal-leading-zero);font-family:var(--display);font-size:1.5rem;line-height:1;padding-top:.2rem}
+.step h3{margin-bottom:.4rem}
+.step p{font-size:.94rem}
+@media(max-width:640px){.step{grid-template-columns:1fr}.step::before{padding-top:0}}
+
+.gallery{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1rem,2vw,1.5rem);align-items:start}
+.gallery figure{border:var(--border);background:var(--paper)}
+.gallery img{width:100%;object-fit:cover}
+.gallery figcaption{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:.6rem .8rem;border-top:2px solid var(--ink);color:var(--ink-soft)}
+.g-main{grid-row:span 2}
+@media(max-width:780px){.gallery{grid-template-columns:1fr}.g-main{grid-row:auto}}
+
+.metrics{display:grid;gap:.9rem;margin-top:1.5rem;list-style:none}
+.metrics li{border:3px solid #FFF6E9;padding:.85rem 1rem;font-size:.86rem;line-height:1.55}
+.metrics b{display:block;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.25rem;color:#FFD9CF}
+.metrics .pend{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em}
+
+.links{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;margin-top:1rem}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;padding:.8rem 0;border-bottom:1px solid rgba(18,17,16,.22);font-size:.85rem;font-weight:600}
+.links a small{display:block;font-weight:400;font-size:.7rem;color:var(--ink-soft);letter-spacing:.02em}
+@media(max-width:640px){.links{grid-template-columns:1fr}}
+
+.footer{padding:1.5rem 0;border-top:var(--border);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="draft">
+  <div class="wrap">Borrador v1 · faltan 3 métricas que solo Kioshi tiene · página no indexada</div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Kioshi <b>Shimabuku</b></a>
+    <a class="back" href="../#trabajo">← Volver al portafolio</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Caso de estudio · Editorial</p>
+      <h1>Metal<br><span class="thin">morfosis</span></h1>
+      <p class="lede">
+        Edito pines como se edita un libro: edición numerada, sin re-stock, sin
+        reediciones. Metalmorfosis es la marca donde la iconografía precolombina
+        se vuelve objeto de colección — y donde la identidad tiene que
+        sostenerse pieza por pieza, no en un solo afiche.
+      </p>
+      <div class="facts">
+        <div><b>Rol</b>Identidad · sistema de catálogo · dirección de arte</div>
+        <div><b>Año</b>2026 — hoy</div>
+        <div><b>Lugar</b>Lima, Perú</div>
+        <div><b>Estado</b>En curso · drops por serie</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-yellow">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>El reto</h2>
+        <span class="hint">01</span>
+      </div>
+      <p>
+        En Perú el pin vive en el souvenir: barato, repetible, desechable. La
+        apuesta de Metalmorfosis es la contraria — <em>ediciones limitadas,
+        serializadas, sin re-stock y sin reediciones</em>: lo que se agota, se
+        agota. Con esa promesa, la marca no puede ser decoración: tiene que
+        funcionar como archivo.
+      </p>
+      <p style="margin-top:1rem">
+        El encargo real era de sistema: un lenguaje gráfico capaz de numerar,
+        clasificar y autenticar piezas de tres centímetros, y que aguantara
+        crecer por series sin perder carácter.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>El proceso</h2>
+        <span class="hint">02</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>Una marca que se puede grabar</h3>
+            <p>
+              Logotipo tipográfico en dos líneas —METAL / MORFOSIS— en verde
+              neón sobre azul eléctrico, con sello ® y una pareja de cuñas
+              negras que enmarcan el bloque. Se diseñó pensando en su destino
+              físico: bajar a una pieza metálica, lacarse o serigrafiarse sin
+              perder lectura.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>El kanji como sistema, no como adorno</h3>
+            <p>
+              Cada pieza lleva un kanji semántico —護 proteger, 印 sello,
+              紋 emblema, 限 límite— que hace doble trabajo: nombra la pieza y
+              funciona como sello de autenticidad dentro del archivo. A partir
+              de ahí, el catálogo se organiza en series (Mitología Digital,
+              Heráldica, cápsulas) con edición numerada, material y rareza en
+              ficha.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Del dibujo al metal</h3>
+            <p>
+              Plantilla de producción con marcas de corte, código de barras,
+              QR y créditos de colaboradores; luego el esmaltado sobre metal.
+              La pieza final trabaja el dorado, el rojo vino y el negro con
+              grecas y un medallón central de lectura prehispánica: el diseño
+              se juzga en la mano, no en el mockup.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Piezas</h2>
+        <span class="hint">03</span>
+      </div>
+      <div class="gallery">
+        <figure class="g-main">
+          <img src="../assets/metalmorfosis-1024.webp"
+               srcset="../assets/metalmorfosis-640.webp 640w, ../assets/metalmorfosis-1024.webp 1024w"
+               sizes="(max-width: 780px) 92vw, 55vw"
+               alt="Pin de Metalmorfosis: calavera estilizada en dorado, rojo vino y negro sobre fondo de piedra"
+               width="1024" height="1024" loading="lazy" decoding="async">
+          <figcaption>Pin esmaltado · acabado dorado, rojo vino y negro · grecas y medallón central</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/metalmorfosis-logo.png"
+               alt="Logotipo Metalmorfosis: METAL MORFOSIS en verde neón sobre azul eléctrico, sello ®"
+               width="397" height="397" loading="lazy" decoding="async">
+          <figcaption>Identidad · logotipo y sello ®</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/metalmorfosis-proceso.png"
+               alt="Plantilla de producción del pin con marcas de corte, código de barras, QR y créditos"
+               width="1080" height="1080" loading="lazy" decoding="async">
+          <figcaption>Producción · plantilla con corte, código y créditos</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-red">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>El resultado</h2>
+        <span class="hint">04</span>
+      </div>
+      <p>
+        Quedó una marca operable: identidad que sobrevive al metal, sistema de
+        clasificación por kanji y series, y un catálogo con ficha por edición
+        listo para vender pieza por pieza. Los números de venta existen, pero
+        solo Kioshi los tiene — no se inventan acá:
+      </p>
+      <ul class="metrics">
+        <li><b>Métrica pendiente 1</b><span class="pend">[COMPLETAR KIOSHI]</span> · unidades vendidas a la fecha (todas las series)</li>
+        <li><b>Métrica pendiente 2</b><span class="pend">[COMPLETAR KIOSHI]</span> · edición y tiempo en agotarse (ej.: serie I, N unidades en N días)</li>
+        <li><b>Métrica pendiente 3</b><span class="pend">[COMPLETAR KIOSHI]</span> · alcance o prensa: seguidores de @metalmorfosispins, menciones o cobertura</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Enlaces</h2>
+        <span class="hint">05</span>
+      </div>
+      <div class="links">
+        <a href="https://metalmorfosis.llamicornios.com/" target="_blank" rel="noopener">
+          <span>Sitio de la marca<small>metalmorfosis.llamicornios.com</small></span><span>→</span>
+        </a>
+        <a href="https://instagram.com/metalmorfosispins" target="_blank" rel="noopener">
+          <span>Instagram<small>&#64;metalmorfosispins</small></span><span>→</span>
+        </a>
+        <a href="../#trabajo">
+          <span>Portafolio<small>pop.llamicornios.com</small></span><span>→</span>
+        </a>
+        <a href="https://wa.me/51992670102?text=Hola%20Kioshi%2C%20vi%20el%20caso%20de%20Metalmorfosis">
+          <span>¿Un proyecto así?<small>Hablemos por WhatsApp</small></span><span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 Kioshi Shimabuku</span>
+    <span>Lima · Perú</span>
+  </div>
+</footer>
+
+</body>
+</html>
