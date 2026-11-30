@@ -176,20 +176,6 @@ main section[id]{scroll-margin-top:86px}
 .feature a.press{display:inline-flex;align-items:center;min-height:44px;margin-top:1rem;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #FFF6E9}
 @media(max-width:880px){.feature{grid-template-columns:1fr}}
 
-/* ---------- SERVICIOS ---------- */
-.services{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,5vw,4rem)}
-.service{padding:1.5rem 0;border-top:2px solid rgba(18,17,16,.22)}
-.service:nth-child(-n+2){border-top:0;padding-top:0}
-.service h3{margin-bottom:.5rem}
-.service p{font-size:.9rem;color:var(--ink-soft)}
-.service ul{margin-top:.9rem;list-style:none;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.service li{padding:.35rem 0 .35rem 1.1rem;position:relative;border-top:1px solid rgba(18,17,16,.14)}
-.service li::before{content:"—";position:absolute;left:0}
-@media(max-width:780px){
-  .services{grid-template-columns:1fr}
-  .service:nth-child(-n+2){border-top:2px solid rgba(18,17,16,.22);padding-top:1.5rem}
-  .service:first-child{border-top:0;padding-top:0}
-}
 
 /* ---------- MARCAS ---------- */
 .brands{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.5rem;font-size:.86rem;font-weight:600}
@@ -250,7 +236,6 @@ main section[id]{scroll-margin-top:86px}
     <a class="brand" href="#top">Kioshi <b>Shimabuku</b></a>
     <nav class="nav" aria-label="Secciones">
       <a href="#trabajo">Trabajo</a>
-      <a href="#servicios">Servicios</a>
       <a href="#trayectoria">Trayectoria</a>
       <a href="#sobre-mi">Sobre mí</a>
     </nav>
@@ -266,8 +251,7 @@ main section[id]{scroll-margin-top:86px}
         <h1 class="r1">Perú<br><span class="block">pop</span><br><span class="pop">y objeto</span></h1>
         <p class="lede r2">
           Peruano con raíces chinas y japonesas. Diseño personajes e identidades
-          que mezclan iconografía andina con estética pop japonesa, y las llevo
-          del dibujo al objeto: producto, juguete y espacio digital.
+          que pasan del dibujo al objeto.
         </p>
         <div class="actions r2">
           <a class="btn btn-solid" href="#contacto">Escríbeme</a>
@@ -305,7 +289,7 @@ main section[id]{scroll-margin-top:86px}
           </figure>
           <div class="body">
             <h3>Llamicornios · Cartera Chacana</h3>
-            <p>La llama andina se encuentra con el unicornio pop. Un universo gráfico que pasa de la cartera al fósforo y al juguete sin perder el gesto.</p>
+            <p>La llama andina se encuentra con el unicornio pop.</p>
             <span class="meta">Personaje · Producto · 2021—2026</span>
           </div>
         </a>
@@ -320,7 +304,7 @@ main section[id]{scroll-margin-top:86px}
           </figure>
           <div class="body">
             <h3>Chullamicornio</h3>
-            <p>Chullo + Llamicornio. Una pieza textil que salió del Perú y llegó a la presentación de Minecraft en México.</p>
+            <p>Chullo + Llamicornio. Llegó a la presentación de Minecraft en México.</p>
             <span class="meta">Wearable · 2025</span>
           </div>
         </a>
@@ -335,7 +319,7 @@ main section[id]{scroll-margin-top:86px}
           </figure>
           <div class="body">
             <h3>Fósforos Llamicornios</h3>
-            <p>Edición limitada: la marca saliendo del empaque para volverse objeto cotidiano.</p>
+            <p>Edición limitada: la marca hecha objeto cotidiano.</p>
             <span class="meta">Packaging</span>
           </div>
         </a>
@@ -350,7 +334,7 @@ main section[id]{scroll-margin-top:86px}
           </figure>
           <div class="body">
             <h3>Metalmorfosis</h3>
-            <p>Editorial de pins: diseño, producción y edición de piezas coleccionables con iconografía precolombina.</p>
+            <p>Pins coleccionables con iconografía precolombina.</p>
             <span class="meta">Editorial · 2026—hoy</span>
           </div>
         </a>
@@ -365,7 +349,7 @@ main section[id]{scroll-margin-top:86px}
           </figure>
           <div class="body">
             <h3>Bolso Chacana</h3>
-            <p>La cruz andina como estructura de bolso. Forma, color y volumen llevados a un accesorio.</p>
+            <p>La cruz andina como estructura de bolso.</p>
             <span class="meta">Accesorio</span>
           </div>
         </a>
@@ -380,7 +364,7 @@ main section[id]{scroll-margin-top:86px}
           </figure>
           <div class="body">
             <h3>Objetos 3D</h3>
-            <p>Modelado, prototipado e impresión: el personaje sale de la pantalla y se puede sostener. Del render a la producción corta, con el mismo criterio de forma que en el dibujo.</p>
+            <p>Del render a la producción corta.</p>
             <span class="meta">Modelado · Prototipo · Producción corta</span>
           </div>
         </a>
@@ -397,15 +381,15 @@ main section[id]{scroll-margin-top:86px}
       <div class="steps">
         <article class="step">
           <h3>Un personaje, no un logo</h3>
-          <p>Primero se define su gramática: ojos, hocico, cuerno, patas. Sin eso no hay universo, solo una marca con dibujos alrededor.</p>
+          <p>Primero su gramática: ojos, hocico, cuerno, patas.</p>
         </article>
         <article class="step">
           <h3>Prueba a un centímetro</h3>
-          <p>Si el personaje no se reconoce a 1 cm, no funciona. El sistema se prueba en escala pequeña antes de saltar a producto.</p>
+          <p>Si no se reconoce a un centímetro, no funciona.</p>
         </article>
         <article class="step">
           <h3>Del dibujo al objeto</h3>
-          <p>Estampado, cartera, fósforo, juguete. Cada soporte exige una decisión distinta; el personaje es el mismo, la pieza no.</p>
+          <p>Cada soporte exige una decisión distinta.</p>
         </article>
       </div>
     </div>
@@ -423,9 +407,8 @@ main section[id]{scroll-margin-top:86px}
       <div>
         <h2>El Chullamicornio en México</h2>
         <p>
-          En marzo de 2025, durante la presentación de Minecraft en Ciudad de
-          México, Jason Momoa posó con el Chullamicornio. La pieza viajó gracias
-          a Phillip Chu Joy y terminó en la prensa internacional.
+          En marzo de 2025, Jason Momoa posó con el Chullamicornio en la avant
+          premiere de Minecraft en México. La pieza llegó ahí gracias a Phillip Chu Joy.
         </p>
         <div class="fact">
           <b>Hecho verificable</b>
@@ -436,36 +419,6 @@ main section[id]{scroll-margin-top:86px}
     </div>
   </section>
 
-  <section class="section" id="servicios">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Servicios</h2>
-        <span class="hint">Qué se contrata</span>
-      </div>
-      <div class="services">
-        <article class="service">
-          <h3>Personajes e IP</h3>
-          <p>Creación de personajes con identidad cultural, universo visual y aplicaciones de producto.</p>
-          <ul><li>Biblia de personaje</li><li>Hoja de expresiones</li><li>Aplicaciones y licencias</li></ul>
-        </article>
-        <article class="service">
-          <h3>Dirección de arte</h3>
-          <p>Campañas, lookbooks y sistemas visuales para marcas que quieren salir del molde.</p>
-          <ul><li>Concepto y referencias</li><li>Sistema gráfico</li><li>Dirección de producción</li></ul>
-        </article>
-        <article class="service">
-          <h3>Producto y 3D</h3>
-          <p>Diseño de objetos, modelado e impresión 3D, del prototipo a la producción corta.</p>
-          <ul><li>Modelado</li><li>Prototipado</li><li>Producción corta</li></ul>
-        </article>
-        <article class="service">
-          <h3>Docencia y talleres</h3>
-          <p>IA aplicada, diseño digital y metodologías creativas para universidades y equipos.</p>
-          <ul><li>Cursos y módulos</li><li>Talleres de equipo</li><li>Charlas</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="marcas">
     <div class="wrap">
@@ -495,10 +448,7 @@ main section[id]{scroll-margin-top:86px}
             <div class="row"><span class="when">2026—hoy</span><span class="what">IA Aplicada a la Moda</span><span class="where">Universidad del Pacífico</span></div>
             <div class="row"><span class="when">2026—hoy</span><span class="what">Herramientas Digitales para la Producción</span><span class="where">Chío Lecca</span></div>
             <div class="row"><span class="when">2025—hoy</span><span class="what">Diseño Digital · Branding · Marketing</span><span class="where">SISE</span></div>
-            <div class="row"><span class="when">2016—2017</span><span class="what">Taller de Logotipo</span><span class="where">IPP</span></div>
             <div class="row"><span class="when">2025</span><span class="what">Toys &amp; Wear</span><span class="where">SISE Fashion Week</span></div>
-            <div class="row"><span class="when">2014 · 2023</span><span class="what">Gestión cultural en Minecraft</span><span class="where">Pecha Kucha Lima</span></div>
-            <div class="row"><span class="when">2018</span><span class="what">Innovación y diseño de juguetes</span><span class="where">Miami Ad School</span></div>
           </div>
         </div>
         <div>
@@ -508,7 +458,6 @@ main section[id]{scroll-margin-top:86px}
             <div class="row"><span class="when">2024—2026</span><span class="what">Corriente Alterna Art Toys</span><span class="where">Lima</span></div>
             <div class="row"><span class="when">2024</span><span class="what">Perú en la Antártida</span><span class="where">Museo Naval · Minecraft</span></div>
             <div class="row"><span class="when">2023</span><span class="what">Museo Submarino</span><span class="where">Máncora · Piura · Minecraft</span></div>
-            <div class="row"><span class="when">2022—2023</span><span class="what">Lima Design Week</span><span class="where">Lima</span></div>
             <div class="row"><span class="when">2019</span><span class="what">Salón de Arte Joven Nikkei</span><span class="where">Tokio · Japón</span></div>
             <div class="row"><span class="when">2019</span><span class="what">Pictoplasma</span><span class="where">Barcelona · España</span></div>
           </div>
@@ -531,19 +480,14 @@ main section[id]{scroll-margin-top:86px}
              width="1024" height="1536" loading="lazy" decoding="async">
         <div>
           <p>
-            Diseñador gráfico y de personajes. Mi trabajo parte de mi identidad:
-            peruano con raíces chinas y japonesas. Desde 2009 convierto
+            Peruano con raíces chinas y japonesas. Desde 2009 convierto
             iconografía andina en personajes, objetos y marcas.
           </p>
           <p>
-            Doy clases en la Universidad del Pacífico, Chío Lecca y SISE. Soy
-            coautor de la tipografía <strong>Hijos del Sol</strong>, la que estás
-            leyendo en los títulos de este sitio.
+            Doy clases en la Universidad del Pacífico, Chío Lecca y SISE.
+            Coautor de la tipografía <strong>Hijos del Sol</strong>.
           </p>
-          <p>
-            Más de 40 exposiciones en Perú, Chile, México, España, Bélgica,
-            Japón y Argentina.
-          </p>
+          <p>Más de 40 exposiciones en siete países.</p>
           <ul class="awards">
             <li>Latin American Design Awards 2015</li>
             <li>Nikon Photo Contest 2013 — 3.er puesto internacional</li>
@@ -569,15 +513,15 @@ main section[id]{scroll-margin-top:86px}
         </div>
         <p class="avail">
           Lima, Perú (GMT-5) · Español e inglés · Respondo en 48 horas.
-          Agenda abierta para encargos y talleres.
+          Abierto a licencias, charlas y colaboraciones.
         </p>
       </div>
       <div class="lanes">
         <a class="lane" href="https://wa.me/51992670102?text=Hola%20Kioshi%2C%20quiero%20licenciar%20un%20personaje">
           <span>Licenciar un personaje<small>Llamicornios, Chullamicornio, IP</small></span><span class="arrow">→</span>
         </a>
-        <a class="lane" href="https://wa.me/51992670102?text=Hola%20Kioshi%2C%20tengo%20un%20encargo%20de%20dise%C3%B1o">
-          <span>Encargo a medida<small>Personaje, campaña o producto</small></span><span class="arrow">→</span>
+        <a class="lane" href="https://wa.me/51992670102?text=Hola%20Kioshi%2C%20quiero%20invitarte%20a%20una%20colaboraci%C3%B3n%20o%20entrevista">
+          <span>Prensa y colaboraciones<small>Entrevistas, ferias, expos</small></span><span class="arrow">→</span>
         </a>
         <a class="lane" href="https://wa.me/51992670102?text=Hola%20Kioshi%2C%20quiero%20invitarte%20a%20dar%20una%20charla%20o%20taller">
           <span>Charla o taller<small>Universidades y equipos</small></span><span class="arrow">→</span>
