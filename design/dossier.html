@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kioshi Shimabuku — Dossier 2026</title>
+<style>
+@font-face{font-family:"Hijos del Sol";src:url("../fonts/HijosDelSol-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Source Code Pro";src:url("../fonts/SourceCodePro-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Source Code Pro";src:url("../fonts/SourceCodePro-600.woff2") format("woff2");font-weight:600}
+@page{size:A4;margin:0}
+:root{--paper:#FFF6E9;--ink:#121110;--soft:#4A443D;--red:#B32B22;--line:rgba(18,17,16,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{font-family:"Source Code Pro",monospace;color:var(--ink);font-size:9pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;padding:12mm 13mm 11mm;display:flex;flex-direction:column;position:relative;page-break-after:always}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:"Hijos del Sol",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05}
+h1{font-size:57pt;letter-spacing:.01em}
+h2{font-size:20pt;margin-bottom:5mm}
+h3{font-size:11pt;margin-bottom:1mm}
+.kicker{font-size:7pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:2.5mm}
+.brand{font-family:"Hijos del Sol",sans-serif;font-size:13pt;text-transform:uppercase}
+.hero{margin-top:9mm;display:grid;grid-template-columns:1.15fr .85fr;gap:10mm;align-items:end}
+.lede{font-size:10.5pt;line-height:1.55;color:var(--soft);max-width:52ch;margin-top:5mm}
+.facts{display:flex;flex-wrap:wrap;gap:0 6mm;margin-top:6mm;border-top:1px solid var(--line);padding-top:3mm;font-size:7.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.portrait{border:2.5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);width:100%}
+.contact{margin-top:auto;border-top:2px solid var(--ink);padding-top:3mm;display:flex;justify-content:space-between;gap:6mm;font-size:8pt}
+.contact b{display:block;font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:.6mm}
+.contact a{color:var(--ink);text-decoration:none}
+.red{color:var(--red)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:7mm}
+.strip figure{display:flex;flex-direction:column;gap:1.5mm}
+.strip img{width:100%;height:44mm;object-fit:cover;border:2px solid var(--ink)}
+.strip figcaption{font-size:7.4pt;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm 5mm;margin-bottom:4mm}
+.card img{width:100%;height:30mm;object-fit:cover;border:2px solid var(--ink)}
+.card h3{font-size:9.2pt;margin-top:1.6mm;line-height:1.1}
+.card p{font-size:8pt;color:var(--soft);line-height:1.4;margin-top:.8mm}
+.card .meta{font-size:7.2pt;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin-top:1mm;display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7mm;font-size:8pt}
+.cols h3{font-size:9.5pt;border-bottom:2px solid var(--ink);padding-bottom:1.2mm;margin-bottom:2mm}
+.cols ul{list-style:none}
+.cols li{padding:.9mm 0;border-bottom:1px solid var(--line);line-height:1.3}
+.cols li span{color:var(--soft)}
+.note{margin-top:auto;border:2px solid var(--ink);padding:3mm 3.5mm;font-size:8pt;line-height:1.45;background:var(--paper)}
+.note b{font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:1mm}
+.foot{margin-top:4mm;display:flex;justify-content:space-between;font-size:7.4pt;color:var(--soft);border-top:1px solid var(--line);padding-top:2mm}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="top">
+    <span class="brand">Kioshi Shimabuku</span>
+    <span class="kicker">Dossier · 2026</span>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>Perú pop<br><span class="red">y objeto</span></h1>
+      <p class="lede">
+        Diseñador gráfico y de personajes en Lima. Convierto iconografía andina
+        en personajes y objetos que se producen, se licencian y se exponen.
+      </p>
+      <div class="facts">
+        <span>Lima, Perú</span><span>Desde 2009</span><span>+40 exposiciones</span><span>Docente universitario</span>
+      </div>
+    </div>
+    <img class="portrait" src="../assets/perfil-640.webp" alt="Kioshi Shimabuku">
+  </div>
+
+  <div class="strip">
+    <figure><img src="../assets/llamicornios-640.webp" alt="Cartera Chacana"><figcaption>Llamicornios · Cartera Chacana</figcaption></figure>
+    <figure><img src="../assets/chullamicornio-640.webp" alt="Chullamicornio"><figcaption>Chullamicornio · wearable</figcaption></figure>
+    <figure><img src="../assets/metalmorfosis-640.webp" alt="Metalmorfosis"><figcaption>Metalmorfosis · coleccionable</figcaption></figure>
+  </div>
+
+  <div class="note" style="margin-top:6mm">
+    <b>Licencias</b>
+    Llamicornios · Chullamicornio · Metalmorfosis. Disponibles para licencia,
+    colaboración y edición limitada.
+  </div>
+
+  <div class="contact">
+    <div><b>Web</b><a href="https://pop.llamicornios.com">pop.llamicornios.com</a></div>
+    <div><b>Correo</b><a href="mailto:kioshishimabuku@gmail.com">kioshishimabuku@gmail.com</a></div>
+    <div><b>WhatsApp</b><a href="https://wa.me/51992670102">+51 992 670 102</a></div>
+    <div><b>Instagram</b><a href="https://instagram.com/kioshishimabuku">@kioshishimabuku</a></div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top">
+    <span class="brand">Trabajo seleccionado</span>
+    <span class="kicker">06 piezas</span>
+  </div>
+
+  <div class="grid" style="margin-top:7mm">
+    <article class="card"><img src="../assets/llamicornios-640.webp" alt="Cartera Chacana"><h3>Llamicornios · Cartera Chacana</h3><p>La llama andina se encuentra con el unicornio pop.</p><span class="meta">Personaje · Producto · 2021—2026</span></article>
+    <article class="card"><img src="../assets/chullamicornio-640.webp" alt="Chullamicornio"><h3>Chullamicornio</h3><p>Chullo + Llamicornio. Llegó a la presentación de Minecraft en México.</p><span class="meta">Wearable · 2025</span></article>
+    <article class="card"><img src="../assets/fosforos-640.webp" alt="Fósforos Llamicornios"><h3>Fósforos Llamicornios</h3><p>Edición limitada: la marca hecha objeto cotidiano.</p><span class="meta">Packaging</span></article>
+    <article class="card"><img src="../assets/metalmorfosis-640.webp" alt="Metalmorfosis"><h3>Metalmorfosis</h3><p>Pins coleccionables con iconografía precolombina.</p><span class="meta">Editorial · 2026—hoy</span></article>
+    <article class="card"><img src="../assets/bolso-640.webp" alt="Bolso Chacana"><h3>Bolso Chacana</h3><p>La cruz andina como estructura de bolso.</p><span class="meta">Accesorio</span></article>
+    <article class="card"><img src="../assets/pixelbag-640.webp" alt="Objetos 3D"><h3>Objetos 3D</h3><p>Del render a la producción corta.</p><span class="meta">Modelado · Prototipo</span></article>
+  </div>
+
+  <div class="cols" style="margin-top:2mm">
+    <div>
+      <h3>Marcas</h3>
+      <ul>
+        <li>Adidas Originals</li><li>Inca Kola</li><li>Samsung</li><li>Victorinox</li>
+        <li>Jockey Plaza</li><li>BBVA</li><li>Converse</li><li>PromPerú</li>
+        <li>CC Peruano Japonés</li><li>Pictoplasma</li><li>Art Chance</li><li>Amarás</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Docencia</h3>
+      <ul>
+        <li>IA Aplicada a la Moda <span>· U. del Pacífico</span></li>
+        <li>Herramientas Digitales <span>· Chío Lecca</span></li>
+        <li>Diseño Digital · Branding <span>· SISE</span></li>
+        <li>Toys &amp; Wear <span>· SISE Fashion Week</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Exposiciones</h3>
+      <ul>
+        <li>Chullamicornios <span>· C.C. La Unión, Lima</span></li>
+        <li>Corriente Alterna Art Toys <span>· Lima</span></li>
+        <li>Perú en la Antártida <span>· Museo Naval</span></li>
+        <li>Museo Submarino <span>· Máncora</span></li>
+        <li>Salón de Arte Joven Nikkei <span>· Tokio</span></li>
+        <li>Pictoplasma <span>· Barcelona</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Hecho verificable</b>
+    En marzo de 2025, Jason Momoa posó con el Chullamicornio en la avant premiere
+    de Minecraft en Cinépolis Toreo, Ciudad de México. La pieza llegó ahí gracias
+    a Phillip Chu Joy.
+  </div>
+
+  <div class="foot">
+    <span>Kioshi Shimabuku · Lima, Perú</span>
+    <span>pop.llamicornios.com · kioshishimabuku@gmail.com</span>
+  </div>
+</section>
+
+</body>
+</html>
