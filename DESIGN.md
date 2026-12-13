@@ -56,6 +56,13 @@ personajes en Lima. Una sola página, sin build, publicada en
 - `prefers-reduced-motion`: sin animación, contenido visible.
 - Gate: `@media (hover:hover) and (pointer:fine)`.
 
+## Piezas
+- La tarjeta de trabajo no es un enlace: su pie abre un `<dialog>` nativo con
+  la imagen a tamaño grande, título, descripción y metadatos.
+- Sin JS el mismo enlace apunta a la imagen original (mejora progresiva).
+- Cierre por botón de 44x44, `Esc` y clic en el fondo; el foco vuelve al enlace.
+- La foto se funde con el crema del panel (`mix-blend-mode: multiply`).
+
 ## Superficies del navegador
 - `::selection` amarillo con tinta.
 - `caret-color: var(--red)`.

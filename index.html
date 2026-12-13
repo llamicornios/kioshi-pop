@@ -61,6 +61,7 @@
   --on-dark:#EDE6DA;
   --on-dark-muted:#CFC7BA;
   --on-red:#F6E3DA;
+  --scrim:rgba(18,17,16,.74);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scrollbar-color:var(--red) var(--paper);scrollbar-width:thin}
@@ -141,6 +142,7 @@ main section[id]{scroll-margin-top:86px}
 .sec-head h2{margin-right:auto}
 .sec-head-dark{border-color:var(--rule-dark)}
 .sec-head .hint.hint-dark{color:var(--on-dark-muted)}
+.hint-link{display:inline-flex;align-items:center;min-height:44px;border-bottom:2px solid currentColor}
 .sec-head .hint{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 
 /* ---------- TRABAJO ---------- */
@@ -236,6 +238,23 @@ main section[id]{scroll-margin-top:86px}
 .footer{padding:1.5rem 0;border-top:var(--border);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
 .footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
+/* ---------- DIALOGO DE PIEZA ---------- */
+body:has(dialog[open]){overflow:hidden}
+dialog.lightbox{margin:auto;overflow:auto;border:var(--border);background:var(--paper);color:var(--ink);padding:0;max-width:min(960px,92vw);max-height:92vh;box-shadow:12px 12px 0 var(--ink)}
+dialog.lightbox::backdrop{background:var(--scrim);backdrop-filter:blur(2px)}
+.lightbox[open]{animation:lbin .22s var(--ease)}
+.lb-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.lb-inner figure{background:var(--paper);display:grid;place-items:center;min-width:0;padding:clamp(.5rem,1.5vw,1.25rem)}
+.lb-inner img{width:100%;height:100%;max-height:84vh;object-fit:contain;mix-blend-mode:multiply}
+.lb-body{padding:clamp(1.1rem,2.5vw,1.75rem);display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.lb-body h3{font-size:clamp(1.1rem,2vw,1.5rem)}
+.lb-body p{font-size:.9rem;line-height:1.65;color:var(--ink-soft);max-width:44ch}
+.lb-foot{margin-top:auto;padding-top:.9rem;border-top:2px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.lb-close{position:absolute;top:.6rem;right:.6rem;width:44px;height:44px;display:grid;place-items:center;background:var(--paper);border:var(--border);font-size:1.2rem;line-height:1;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.lb-close:active{transform:translate(2px,2px);box-shadow:none}
+@keyframes lbin{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:760px){.lb-inner{grid-template-columns:minmax(0,1fr)}.lb-inner img{max-height:52vh}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -291,6 +310,7 @@ main section[id]{scroll-margin-top:86px}
       <div class="sec-head">
         <h2>Trabajo seleccionado</h2>
         <span class="hint">2009 — 2026</span>
+        <a class="hint hint-link" href="https://kioshishimabuku.notion.site/Kioshi-Shimabuku-Portafolio-0da488baa182460698ce13a888dee5ca" target="_blank" rel="noopener">Portafolio completo</a>
       </div>
 
       <div class="work">
@@ -307,7 +327,7 @@ main section[id]{scroll-margin-top:86px}
             <p>La llama andina se encuentra con el unicornio pop.</p>
             <div class="piece-foot">
               <span class="meta">Personaje · Producto · 2021—2026</span>
-              <a class="piece-link" href="#contacto">Escríbeme </a>
+              <a class="piece-link" href="assets/llamicornios-1024.webp" data-pieza>Ver pieza</a>
             </div>
           </div>
         </article>
@@ -325,7 +345,7 @@ main section[id]{scroll-margin-top:86px}
             <p>Chullo + Llamicornio. Llegó a la presentación de Minecraft en México.</p>
             <div class="piece-foot">
               <span class="meta">Wearable · 2025</span>
-              <a class="piece-link" href="#proceso">Ver el método </a>
+              <a class="piece-link" href="assets/chullamicornio-683.webp" data-pieza>Ver pieza</a>
             </div>
           </div>
         </article>
@@ -343,7 +363,7 @@ main section[id]{scroll-margin-top:86px}
             <p>Edición limitada: la marca hecha objeto cotidiano.</p>
             <div class="piece-foot">
               <span class="meta">Packaging</span>
-              <a class="piece-link" href="#contacto">Escríbeme </a>
+              <a class="piece-link" href="assets/fosforos-1024.webp" data-pieza>Ver pieza</a>
             </div>
           </div>
         </article>
@@ -379,7 +399,7 @@ main section[id]{scroll-margin-top:86px}
             <p>La cruz andina como estructura de bolso.</p>
             <div class="piece-foot">
               <span class="meta">Accesorio</span>
-              <a class="piece-link" href="#contacto">Escríbeme </a>
+              <a class="piece-link" href="assets/bolso-1024.webp" data-pieza>Ver pieza</a>
             </div>
           </div>
         </article>
@@ -397,7 +417,7 @@ main section[id]{scroll-margin-top:86px}
             <p>Del render a la producción corta.</p>
             <div class="piece-foot">
               <span class="meta">Modelado · Prototipo · Producción corta</span>
-              <a class="piece-link" href="#contacto">Escríbeme </a>
+              <a class="piece-link" href="assets/pixelbag-1024.webp" data-pieza>Ver pieza</a>
             </div>
           </div>
         </article>
@@ -575,5 +595,51 @@ main section[id]{scroll-margin-top:86px}
   </div>
 </footer>
 
+
+<dialog class="lightbox" id="pieza" aria-labelledby="pieza-t">
+  <div class="lb-inner">
+    <figure><img id="pieza-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1024" height="1024" decoding="async"></figure>
+    <div class="lb-body">
+      <button class="lb-close" type="button" aria-label="Cerrar">&#215;</button>
+      <h3 id="pieza-t"></h3>
+      <p id="pieza-d"></p>
+      <div class="lb-foot">
+        <span class="meta" id="pieza-m"></span>
+        <a class="piece-link" id="pieza-full" href="#" target="_blank" rel="noopener">Ver a tamaño completo</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const d = document.getElementById('pieza');
+  if (!d || typeof d.showModal !== 'function') return;
+  const img = d.querySelector('#pieza-img');
+  const full = d.querySelector('#pieza-full');
+  const close = d.querySelector('.lb-close');
+  let last = null;
+
+  document.querySelectorAll('[data-pieza]').forEach(a => {
+    a.addEventListener('click', e => {
+      const card = a.closest('.piece');
+      if (!card) return;
+      e.preventDefault();
+      const pic = card.querySelector('img');
+      img.src = a.getAttribute('href');
+      img.alt = pic ? pic.alt : '';
+      d.querySelector('#pieza-t').textContent = card.querySelector('h3').textContent;
+      d.querySelector('#pieza-d').textContent = card.querySelector('p').textContent;
+      d.querySelector('#pieza-m').textContent = card.querySelector('.meta').textContent;
+      full.href = a.getAttribute('href');
+      last = a;
+      d.showModal();
+    });
+  });
+  close.addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  d.addEventListener('close', () => { img.removeAttribute('src'); if (last) last.focus(); });
+})();
+</script>
 </body>
 </html>
