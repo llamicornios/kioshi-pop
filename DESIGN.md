@@ -23,6 +23,8 @@ personajes en Lima. Una sola página, sin build, publicada en
   la jerarquía se hace con tamaño, caja y tracking, no con negritas.
 - Body: **Source Code Pro** 400 / 600 (auto-hospedada, 21 KB cada una).
 - Escala: 13 / 14 / 16 / 20 / 28 / 40 / 64 → seis visibles por página.
+- Piso de texto funcional: 12 px (0.75 rem). Nada de etiquetas a 10,9 px: la
+  jerarquía se hace con caja, tracking y color, no encogiendo la letra.
 - `line-height` 1.12 en display (las tildes de Hijos del Sol son bloques
   pesados), 1.75 en body. Medida de párrafo 62–70 ch.
 - Prohibido: una tercera familia, Google Fonts, pesos sintéticos.
@@ -46,8 +48,10 @@ personajes en Lima. Una sola página, sin build, publicada en
 ## Motion
 - **Un solo momento autoral:** entrada del hero (opacidad + 12 px, 520 ms,
   `cubic-bezier(.23,1,.32,1)`, escalonado 60 ms). Nada más entra al scroll.
-- Hover: pieza sube 2 px y su imagen escala 1.02 dentro del marco (180 ms).
-  Subrayado de nav con `scaleX` (no `width`).
+- Hover: solo en lo que de verdad es un enlace. Las piezas son `<article>`;
+  la tarjeta no se levanta ni hace zoom (levantar algo que no lleva a ningún
+  lado es una promesa falsa). El enlace va en `.piece-foot` y cambia de rojo
+  a tinta. Subrayado de nav con `scaleX` (no `width`).
 - Press: `translate(2px,2px)` sin sombra (100 ms).
 - `prefers-reduced-motion`: sin animación, contenido visible.
 - Gate: `@media (hover:hover) and (pointer:fine)`.
