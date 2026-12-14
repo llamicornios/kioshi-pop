@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller IA aplicada a la moda · 4 h y 12 h — Kioshi Shimabuku</title>
+<meta name="description" content="Taller práctico de IA aplicada a la moda y al diseño: del brief al entregable comercial. Dos formatos, 4 y 12 horas, para instituciones y equipos. Cada participante sale con su dossier y una pieza usable en 7 días.">
+<link rel="canonical" href="https://pop.llamicornios.com/taller-ia-moda/">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Taller IA aplicada a la moda · 4 h y 12 h">
+<meta property="og:description" content="El diseñador dirige, la IA ejecuta. Taller práctico donde cada participante sale con su dossier y una pieza comercial usable.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pop.llamicornios.com/taller-ia-moda/">
+<meta property="og:site_name" content="Kioshi Shimabuku">
+<meta property="og:locale" content="es_PE">
+<meta name="theme-color" content="#FFF6E9">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/HijosDelSol-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/SourceCodePro-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Hijos del Sol";src:url("../fonts/HijosDelSol-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Code Pro";src:url("../fonts/SourceCodePro-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Code Pro";src:url("../fonts/SourceCodePro-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#FFF6E9;--ink:#121110;--ink-soft:#4A443D;
+  --red:#B32B22;--yellow:#F5B302;--teal:#0E8F8F;
+  --display:"Hijos del Sol",Impact,"Arial Black",sans-serif;
+  --body:"Source Code Pro",ui-monospace,"Courier New",monospace;
+  --pad:clamp(1.25rem,4vw,3.5rem);
+  --border:3px solid var(--ink);
+  --hard:8px 8px 0 var(--ink);
+  --hard-sm:5px 5px 0 var(--ink);
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--red) var(--paper);scrollbar-width:thin}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.75;-webkit-font-smoothing:antialiased;caret-color:var(--red);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+::selection{background:var(--yellow);color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(2.1rem,7.4vw,5.2rem);line-height:1.04;letter-spacing:.005em}
+h2{font-size:clamp(1.6rem,4.2vw,3rem);line-height:1.1;letter-spacing:.01em}
+h3{font-size:1.05rem;line-height:1.25;letter-spacing:.01em}
+p{font-size:.95rem;line-height:1.8;max-width:66ch}
+.lede{font-size:1rem;color:var(--ink-soft);max-width:60ch}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+
+/* head */
+.site-head{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:var(--border)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:1rem;text-transform:uppercase;letter-spacing:.02em;line-height:1;display:inline-flex;align-items:center;min-height:44px}
+.brand b{font-weight:400;color:var(--red)}
+.nav{display:flex;gap:1.1rem;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--red)}
+
+/* hero */
+.hero{padding:clamp(2rem,5vw,4.5rem) 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.hero h1{margin:.6rem 0 0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lede{margin-top:1.1rem}
+.hero .quote{margin-top:1.6rem;padding:.35rem 0 .35rem 1rem;border-left:4px solid var(--red);font-family:var(--display);font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.3;text-transform:uppercase;letter-spacing:.01em}
+.hero .quote span{display:block;font-family:var(--body);font-size:.75rem;font-weight:600;letter-spacing:.06em;color:var(--ink-soft);text-transform:none;margin-top:.6rem;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.4rem;border:var(--border);background:var(--red);color:var(--paper);font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:var(--hard-sm);transition:transform .1s var(--ease),box-shadow .1s var(--ease)}
+.btn:hover{transform:translate(1px,1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:.2rem}
+.fact{border:var(--border);background:#fff;padding:1rem .9rem;box-shadow:var(--hard-sm)}
+.fact .n{font-family:var(--display);font-size:1.7rem;line-height:1;color:var(--red)}
+.fact .l{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:.45rem;display:block;line-height:1.45}
+
+/* bands */
+.stripe{border-top:var(--border);margin-top:clamp(2.5rem,6vw,4.5rem)}
+.sec{padding:clamp(2.2rem,5vw,4rem) 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:var(--border);padding-bottom:.7rem;margin-bottom:clamp(1.4rem,3vw,2.2rem);flex-wrap:wrap}
+.sec-head .num{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.6rem)}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.card{border:var(--border);background:#fff;padding:clamp(1.1rem,2.5vw,1.5rem);box-shadow:var(--hard-sm)}
+.card h3{margin-bottom:.55rem}
+.card p{font-size:.88rem;line-height:1.7;color:var(--ink-soft);max-width:46ch}
+
+/* formatos */
+.fmt{border:var(--border);background:#fff;padding:clamp(1.2rem,3vw,1.8rem);box-shadow:var(--hard);display:flex;flex-direction:column;gap:.9rem}
+.fmt .k{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.fmt h3{font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.1rem);text-transform:uppercase;line-height:1}
+.fmt .meta{font-size:.78rem;color:var(--ink-soft);border-bottom:1px solid #D9CEBE;padding-bottom:.8rem}
+.fmt li{position:relative;padding-left:1.1rem;font-size:.86rem;line-height:1.65;margin-bottom:.5rem}
+.fmt li::before{content:"";position:absolute;left:0;top:.62rem;width:6px;height:6px;background:var(--red)}
+.fmt .incl{margin-top:auto;padding-top:.9rem;border-top:1px solid #D9CEBE;font-size:.76rem;color:var(--ink-soft);line-height:1.6}
+
+/* temario */
+.tem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.2rem,3vw,2.4rem)}
+.sess{display:grid;grid-template-columns:4.2rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid #D9CEBE}
+.sess .hrs{font-family:var(--display);font-size:1.35rem;line-height:1;color:var(--red);padding-top:.15rem}
+.sess b{display:block;font-size:.92rem;line-height:1.35;margin-bottom:.3rem}
+.sess p{font-size:.85rem;line-height:1.7;color:var(--ink-soft)}
+
+/* docente + requisitos */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.4rem)}
+.who ul{display:grid;gap:.55rem}
+.who li{position:relative;padding-left:1.1rem;font-size:.88rem;line-height:1.65}
+.who li::before{content:"";position:absolute;left:0;top:.62rem;width:6px;height:6px;background:var(--ink)}
+.need{border:var(--border);background:var(--yellow);padding:clamp(1.1rem,2.5vw,1.5rem);box-shadow:var(--hard-sm)}
+.need h3{margin-bottom:.5rem}
+.need p{font-size:.86rem;line-height:1.7}
+
+/* cta */
+.cta{background:var(--ink);color:var(--paper);border-top:var(--border)}
+.cta .wrap{padding-top:clamp(2.2rem,5vw,3.6rem);padding-bottom:clamp(2.2rem,5vw,3.6rem);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.cta h2{color:var(--paper)}
+.cta p{color:#E9DDCB;font-size:.93rem;margin-top:.8rem}
+.cta .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:5px 5px 0 var(--red)}
+.cta .btn:hover{box-shadow:4px 4px 0 var(--red)}
+.cta .btn.ghost{background:transparent;color:var(--paper)}
+.cta .note{font-size:.75rem;color:#C9BBA6;margin-top:1rem;letter-spacing:.02em}
+/* La tarjeta clara dentro del CTA oscuro: el texto vuelve a tinta o desaparece. */
+.cta .need h3,.cta .need p{color:var(--ink)}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.cta .actions{margin-top:1.3rem}
+
+footer{border-top:var(--border);padding:1.4rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.75rem;color:var(--ink-soft)}
+footer b{color:var(--ink)}
+
+/* responsive */
+@media (max-width:900px){
+  .hero-grid,.grid-2,.tem,.who,.cta .wrap{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:560px){
+  .hero{padding-top:1.4rem}
+  .facts{grid-template-columns:1fr;gap:.6rem}
+  .fact{display:flex;align-items:baseline;gap:.7rem;padding:.8rem .9rem}
+  .fact .l{margin-top:0}
+  .grid-4{grid-template-columns:1fr}
+  .sess{grid-template-columns:3.4rem 1fr;gap:.7rem}
+  .nav{gap:.8rem;font-size:.75rem}
+  .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Kioshi<b>.</b></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#ofrece">Qué se llevan</a>
+      <a href="#formatos">Formatos</a>
+      <a href="#temario">Temario</a>
+      <a href="#docente">Quién dicta</a>
+      <a href="#propuesta">Pedir propuesta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Taller para instituciones y equipos · 4 h y 12 h</p>
+        <h1>IA aplicada<br>a la moda<em>.</em></h1>
+        <p class="lede">Un taller práctico para que diseñadores, emprendedores y equipos usen inteligencia artificial sin perder la identidad de su marca: del brief al entregable comercial, en una sola ruta de trabajo.</p>
+        <div class="quote">
+          El diseñador es el director de orquesta; la IA es la orquesta.
+          <span>Eje del taller, construido y dictado en el programa Emprende Moda de la Universidad del Pacífico.</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#propuesta">Pedir la propuesta</a>
+          <a class="btn ghost" href="./taller-ia-moda-instituciones.pdf" download>Dossier en PDF</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="n">4 h</span><span class="l">Formato corto<br>2 sesiones de 2 h</span></div>
+        <div class="fact"><span class="n">12 h</span><span class="l">Programa completo<br>4 sesiones de 3 h</span></div>
+        <div class="fact"><span class="n">15–30</span><span class="l">Participantes<br>por grupo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stripe" id="ofrece">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2>Qué sale con cada participante</h2>
+        <span class="num">Nadie sale con apuntes</span>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <h3>Un método</h3>
+          <p>Brief, problema real, prompts con criterio, exploración con IA, curaduría humana y resolución aplicable. Transferible al día siguiente.</p>
+        </article>
+        <article class="card">
+          <h3>Su dossier</h3>
+          <p>Dossier IA de Moda con su marca, su cliente, sus prompts y las decisiones documentadas: qué aceptó, qué corrigió y qué descartó.</p>
+        </article>
+        <article class="card">
+          <h3>Una pieza usable</h3>
+          <p>Concepto de cápsula, ficha de producto, campaña, copy o flujo operativo, lista para mostrarse a un cliente en 7 días.</p>
+        </article>
+        <article class="card">
+          <h3>Plantillas</h3>
+          <p>Brief, prompt maestro, matriz de curaduría y plan de acción, más la separata del taller y la rúbrica de evaluación.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stripe" id="formatos">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2>Dos formatos, un mismo eje</h2>
+        <span class="num">Presencial · se adapta a la malla</span>
+      </div>
+      <div class="grid-2">
+        <article class="fmt">
+          <span class="k">Formato corto</span>
+          <h3>Taller 4 horas</h3>
+          <p class="meta">2 sesiones de 2 h · grupo de 15 a 30 · aula con proyector</p>
+          <ul>
+            <li>Dirección creativa con IA e identidad de marca.</li>
+            <li>Brief y definición de un problema real del negocio.</li>
+            <li>Prompting y meta-prompting con criterio.</li>
+            <li>Cierre con dossier en versión breve y plan de 7 días.</li>
+          </ul>
+          <p class="incl">Ideal como módulo dentro de un curso, taller de extensión o actividad de cierre de ciclo.</p>
+        </article>
+        <article class="fmt">
+          <span class="k">Programa completo</span>
+          <h3>Taller 12 horas</h3>
+          <p class="meta">4 sesiones de 3 h · grupo de 15 a 30 · producción en aula</p>
+          <ul>
+            <li>Todo lo del formato corto, más producción.</li>
+            <li>Exploración visual: concepto, paleta y moodboard.</li>
+            <li>Ficha de producto, copy y campaña con IA.</li>
+            <li>Validación, operación y pitch final ante jurado.</li>
+          </ul>
+          <p class="incl">Para carreras que necesitan que el alumno termine con una pieza comercial real, no con un ejercicio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stripe" id="temario">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2>Temario</h2>
+        <span class="num">4 h / 12 h</span>
+      </div>
+      <div class="tem">
+        <div>
+          <p class="eyebrow" style="margin-bottom:.8rem">Formato corto · 4 h</p>
+          <div class="sess">
+            <span class="hrs">120′</span>
+            <div><b>Sesión 1 · IA como dirección creativa</b>
+            <p>El diseñador dirige, la IA ejecuta. ADN de marca y límites. El brief como partitura. Priorización de un problema real. Prompt maestro y exploración de cliente, concepto y narrativa.</p></div>
+          </div>
+          <div class="sess">
+            <span class="hrs">120′</span>
+            <div><b>Sesión 2 · IA para producir</b>
+            <p>Rutas de resolución: colección, moodboard, ficha, copy, campaña, validación u operación. Focus group simulado. Producción asistida, matriz de curaduría y mini-pitch.</p></div>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:.8rem">Programa completo · 12 h</p>
+          <div class="sess">
+            <span class="hrs">180′</span>
+            <div><b>Sesión 1 · Dirección creativa y brief</b>
+            <p>Qué delegar y qué no. ADN, tono y restricciones. Brief de marca y producto. Problema priorizado por dolor, impacto y viabilidad.</p></div>
+          </div>
+          <div class="sess">
+            <span class="hrs">180′</span>
+            <div><b>Sesión 2 · Exploración visual y concepto</b>
+            <p>Territorios visuales, paleta y materiales. Concepto de colección o cápsula. Prompts de imagen y dirección de arte. Curaduría: qué se acepta, qué se corrige y qué se descarta.</p></div>
+          </div>
+          <div class="sess">
+            <span class="hrs">180′</span>
+            <div><b>Sesión 3 · Producto y comunicación</b>
+            <p>Ficha técnica y comercial. Storytelling de producto. Copy, claim y campaña. Calendario de contenido y coherencia entre canales.</p></div>
+          </div>
+          <div class="sess">
+            <span class="hrs">180′</span>
+            <div><b>Sesión 4 · Validación, operación y pitch</b>
+            <p>Focus group con buyer personas. Matriz de decisión: precio, canal e inventario. Flujos de atención y postventa. Pitch final y plan de 7 días.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stripe" id="docente">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2>Quién dicta</h2>
+        <span class="num">Kioshi Shimabuku</span>
+      </div>
+      <div class="who">
+        <ul>
+          <li>Diseñador y estratega visual, más de 10 años de práctica.</li>
+          <li>Docente de <em>IA aplicada a la moda</em> en la Universidad del Pacífico (programa Emprende Moda).</li>
+          <li>Docente de <em>Herramientas Digitales para la Producción</em> en Chío Lecca y de Branding, Marketing Digital y Diseño Digital en SISE.</li>
+          <li>Creador de Llamicornios y codirector de Metalmorfosis.</li>
+          <li>Más de 40 exposiciones en Perú, España y Japón.</li>
+        </ul>
+        <div>
+          <div class="need">
+            <h3>Lo que necesita la sede</h3>
+            <p>Aula con proyector y conexión estable · cada participante con laptop o tablet · grupo de 15 a 30 personas · 2 h por sesión en el formato corto y 3 h en el completo.</p>
+          </div>
+          <p style="margin-top:1rem;font-size:.86rem;color:var(--ink-soft)">Adaptable a carreras de diseño y moda, escuelas de negocio, programas de emprendimiento, capacitación corporativa y ferias del sector.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="propuesta">
+    <div class="wrap">
+      <div>
+        <h2>Pido la propuesta</h2>
+        <p>Se cotiza según formato, número de participantes y sede, y llega por escrito en 24 horas. Si conviene, ajusto el temario a la malla del curso antes de enviarla.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:kioshishimabuku@gmail.com?subject=Taller%20IA%20aplicada%20a%20la%20moda%20%E2%80%94%20propuesta&body=Hola%20Kioshi%2C%20me%20interesa%20el%20taller%20para%20nuestra%20instituci%C3%B3n.%20Formato%3A%20%5B4%20h%20%2F%2012%20h%5D%20%C2%B7%20Sede%3A%20%5B%5D%20%C2%B7%20Participantes%3A%20%5B%5D%20%C2%B7%20Fechas%20posibles%3A%20%5B%5D">Escribir por correo</a>
+          <a class="btn ghost" href="https://wa.me/51992670102?text=Hola%20Kioshi%2C%20me%20interesa%20el%20taller%20de%20IA%20aplicada%20a%20la%20moda%20para%20nuestra%20instituci%C3%B3n." rel="noopener">WhatsApp</a>
+        </div>
+        <p class="note">+51 992 670 102 · kioshishimabuku@gmail.com · @kioshishimabuku</p>
+      </div>
+      <div>
+        <div class="need" style="background:var(--paper);color:var(--ink);border-color:var(--ink)">
+          <h3>Para decidir rápido</h3>
+          <p><b>Formato:</b> 4 h si es un módulo dentro del curso; 12 h si el alumno tiene que terminar con una pieza producida.</p>
+          <p style="margin-top:.5rem"><b>Quién pone los equipos:</b> la sede o los alumnos, con conexión estable y una cuenta de IA por participante.</p>
+          <p style="margin-top:.5rem"><b>Fechas:</b> ciclo 2026-II o 2027-I, según la planificación de la carrera.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Kioshi Shimabuku</b> · Diseñador y estratega visual · Lima, Perú</div>
+    <div><a href="../">Volver al portafolio</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
